@@ -1,0 +1,28 @@
+services:
+  wedit-api:
+    container_name: wedit-api
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8200:8080"
+    environment:
+      - DB_HOST=wedit-db
+      - DB_PORT=5432
+      - DB_USER=admin
+      - DB_PASSWORD=wedit_password
+      - DB_NAME=wedit_db
+    depends_on:
+      - wedit-db
+    volumes:
+      - /mnt/KORN-HDD/appdata/custom/wedit/uploads:/app/uploads
+
+  wedit-db:
+    image: postgres:18-alpine
+    container_name: wedit-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=wedit_password
+      - POSTGRES_DB=wedit_db
+    volumes:
+      - /mnt/KORN-HDD/appdata/custom/wedit/db:/var/lib/posgresql/data
